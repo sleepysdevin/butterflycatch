@@ -1,0 +1,322 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0d13;
+  --bg-soft: #111722;
+  --panel: #161c2a;
+  --line: #2a3247;
+  --text: #e8edf7;
+  --muted: #a5b0c4;
+  --accent: #53d2aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, #1a2032 0%, #0a0d13 45%),
+    linear-gradient(160deg, #0a0d13 0%, #0b121c 100%);
+  color: var(--text);
+}
+
+button {
+  border: 1px solid #3d4c69;
+  border-radius: 8px;
+  background: #202b3f;
+  color: var(--text);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2b3a55;
+}
+
+.app-shell {
+  width: min(1200px, 95vw);
+  margin: 1.2rem auto 2rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #151b28cc;
+}
+
+.topbar h1 {
+  margin: 0;
+  letter-spacing: 0.04em;
+  font-size: 1.4rem;
+}
+
+.stat-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.game-grid,
+.shop-layout {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.field-panel,
+.inventory-panel,
+.npc-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #121927e6;
+  padding: 0.85rem;
+}
+
+.field-panel h2,
+.inventory-panel h2,
+.npc-panel h2 {
+  margin: 0;
+}
+
+.field-panel p,
+.npc-panel p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.field {
+  position: relative;
+  height: min(64vh, 620px);
+  margin-top: 0.6rem;
+  border-radius: 12px;
+  border: 1px solid #2c364a;
+  overflow: hidden;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 70% 20%, #28384b 0%, #1a2230 30%, #111822 70%),
+    linear-gradient(#111822, #111822);
+}
+
+.ground-texture {
+  position: absolute;
+  inset: 55% 0 0;
+  background:
+    linear-gradient(180deg, #1f2f20 0%, #1d2a1c 100%),
+    repeating-linear-gradient(90deg, #273d27 0 8px, #223822 8px 16px);
+  opacity: 0.95;
+}
+
+.ground-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 40%, #9ef27e26 0 14%, transparent 15%),
+    radial-gradient(circle at 60% 65%, #88d9851f 0 12%, transparent 13%),
+    radial-gradient(circle at 85% 35%, #b3ff8a1a 0 9%, transparent 10%);
+}
+
+.butterfly {
+  position: absolute;
+  width: clamp(42px, 5vw, 54px);
+  transform: translate(-50%, -50%);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+.butterfly-svg,
+.player-svg,
+.npc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.player {
+  position: absolute;
+  bottom: 2%;
+  width: clamp(120px, 15vw, 170px);
+  animation: walk-bob 1.4s ease-in-out infinite;
+}
+
+.catch-radius {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px dashed #e7f5ff3d;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: transform 120ms ease, border-color 120ms ease;
+  pointer-events: none;
+}
+
+.catch-radius.active {
+  transform: translate(-50%, -50%) scale(1.04);
+  border-color: #a6d8ff85;
+}
+
+.rarity-stats {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.inv-list {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 62vh;
+  overflow: auto;
+  padding-right: 0.2rem;
+}
+
+.inv-card {
+  border: 1px solid #2c3a52;
+  border-radius: 8px;
+  background: #1a2334;
+  padding: 0.55rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.npc-wrap {
+  width: min(240px, 100%);
+  margin: 1rem auto;
+  animation: npc-bob 2s ease-in-out infinite;
+}
+
+.coin-bob {
+  animation: coin-sway 1s ease-in-out infinite;
+}
+
+.sell-all {
+  width: 100%;
+  border-color: #4f7863;
+  background: #214537;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #0000009a;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+}
+
+.modal {
+  width: min(420px, 90vw);
+  border: 1px solid #36516b;
+  border-radius: 12px;
+  background: #0f1723;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 10px 30px #000;
+  animation: pop-in 180ms ease-out;
+}
+
+.modal h3 {
+  margin: 0;
+}
+
+.mini-butterfly {
+  margin: 0.8rem auto;
+  width: 96px;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-3px);
+  }
+}
+
+@keyframes walk-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes npc-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes coin-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  .game-grid,
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .field {
+    height: 56vh;
+  }
+
+  .inv-list {
+    max-height: 45vh;
+  }
+}
